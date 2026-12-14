@@ -2,3 +2,5 @@
 *.env
 build/
 .dart_tool/
+# Widget Preview related
+.widget_preview/

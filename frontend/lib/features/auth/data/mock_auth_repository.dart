@@ -33,9 +33,9 @@ class MockAuthRepository implements AuthRepository {
     final user = AuthUser(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       fullName: fullName.trim(),
-      birthDate: birthDate,
-      genderStatus: genderStatus.trim(),
-      address: address.trim(),
+      birthday: birthDate,
+      gender: genderStatus.trim(),
+      barangay: address.trim(),
       email: key,
     );
     _accounts[key] = _Account(user, password);

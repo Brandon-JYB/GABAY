@@ -9,6 +9,8 @@ import '../l10n/app_strings.dart';
 import '../theme/app_theme.dart';
 import 'app_tutorial.dart';
 import 'language_toggle.dart';
+import '../../features/ask_gabay/presentation/ask_gabay_screen.dart';
+import '../../features/facilities/presentation/facility_map_screen.dart';
 
 /// Shared layout for the main tabs: Home, Programs, Ask GABAY.
 /// Profile is not a tab. It opens from the button at the top right of Home.
@@ -64,12 +66,13 @@ class _AppShellState extends State<AppShell> {
         }),
         onViewAllPrograms: () => _goTo(1),
         onAskGabay: () => _goTo(2),
+        onExploreMap: () => Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const FacilityMapScreen()),
+        ),
       ),
       ProgramsScreen(matchProfileRequest: _matchRequest),
-      // Placeholder until the AI chat exists. The FAQ lives on Home's quick actions.
-      const _AskGabayPlaceholder(),
+      const AskGabayScreen(),
     ];
-
     return Scaffold(
       body: IndexedStack(index: _index, children: pages),
       bottomNavigationBar: DecoratedBox(
@@ -96,62 +99,6 @@ class _AppShellState extends State<AppShell> {
               label: context.tr('navAsk'),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Empty Ask GABAY tab. Replace with the AI chat later.
-class _AskGabayPlaceholder extends StatelessWidget {
-  const _AskGabayPlaceholder();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      context.tr('askGabay'),
-                      style: const TextStyle(
-                        fontFamily: 'serif',
-                        fontSize: 32,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.phthalo,
-                      ),
-                    ),
-                  ),
-                  const LanguageToggle(),
-                ],
-              ),
-              const Expanded(
-                child: Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.auto_awesome_outlined,
-                          size: 48, color: AppColors.deepSpace),
-                      SizedBox(height: 12),
-                      Text(
-                        'Coming soon',
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: AppColors.textMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );

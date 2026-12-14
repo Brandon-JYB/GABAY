@@ -39,9 +39,9 @@ class _FakeAuthRepository implements AuthRepository {
     final user = AuthUser(
       id: 'user-1',
       fullName: fullName,
-      birthDate: birthDate,
-      genderStatus: genderStatus,
-      address: address,
+      birthday: birthDate,
+      gender: genderStatus,
+      barangay: 'Poblacion',
       email: email,
     );
     _current = user;

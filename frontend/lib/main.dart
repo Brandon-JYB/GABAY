@@ -17,6 +17,11 @@ import 'features/profile/state/profile_controller.dart';
 import 'features/programs/data/program_repository.dart';
 import 'features/programs/state/programs_controller.dart';
 import 'features/programs/state/saved_programs_controller.dart';
+import 'features/ask_gabay/state/ask_gabay_controller.dart';
+import 'features/ask_gabay/data/ask_gabay_repository.dart';
+import 'features/facilities/state/facility_controller.dart';
+import 'features/facilities/data/facility_repository.dart';
+import 'core/api/gabay_api_client.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -49,6 +54,9 @@ class _GabayAppState extends State<GabayApp> {
   ProgramsController(ProgramRepository(_client));
   final SavedProgramsController _saved = SavedProgramsController();
   final LanguageController _language = LanguageController();
+  final apiClient = GabayApiClient();
+  late final AskGabayController _askGabay = AskGabayController(AskGabayRepository(apiClient));
+  late final FacilityController _facility = FacilityController(FacilityRepository(apiClient));
 
   StreamSubscription? _authSub;
 
@@ -98,15 +106,21 @@ class _GabayAppState extends State<GabayApp> {
             controller: _programs,
             child: SavedProgramsScope(
               controller: _saved,
-              child: MaterialApp(
-                title: 'GABAY',
-                debugShowCheckedModeBanner: false,
-                theme: buildAppTheme(),
-                // Supabase keeps the session, so returning users skip the login.
-                initialRoute: _auth.currentUser != null
-                    ? AppRoutes.home
-                    : AppRoutes.login,
-                routes: AppRoutes.routes,
+              child: AskGabayScope(
+                controller: _askGabay,
+                child: FacilityScope(
+                  controller: _facility,
+                  child: MaterialApp(
+                    title: 'GABAY',
+                    debugShowCheckedModeBanner: false,
+                    theme: buildAppTheme(),
+                    // Supabase keeps the session, so returning users skip the login.
+                    initialRoute: _auth.currentUser != null
+                        ? AppRoutes.home
+                        : AppRoutes.login,
+                    routes: AppRoutes.routes,
+                  ),
+                ),
               ),
             ),
           ),
